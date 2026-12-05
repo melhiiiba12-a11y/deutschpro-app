@@ -24,26 +24,23 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Install dependencies and copy web assets
+      - name: Install dependencies and sync www assets
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
           export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
           if [ -f package.json ]; then
-            npm install
+            npm install --no-audit --no-fund
           fi
           if [ -d android ] && [ -d www ]; then
-            npx cap copy android || true
+            mkdir -p android/app/src/main/assets/public
+            cp -rf www/* android/app/src/main/assets/public/
           fi
 
       - name: Build Debug APK
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
           export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-          JAR_DIR="/home/runner/.gradle/caches/jars-9/4f39b5778811e0349203e0892395a8cb"
-          JAR_PATH="$JAR_DIR/bcprov-jdk18on-1.80.2.jar"
-          mkdir -p "$JAR_DIR"
-          curl -fsSL "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80.2/bcprov-jdk18on-1.80.2.jar" -o "$JAR_PATH" || true
-          chmod 644 "$JAR_PATH" || true
+          rm -rf /home/runner/.gradle/caches/jars-* /home/runner/.gradle/caches/transforms-*
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
