@@ -1,34 +1,40 @@
 {
-  "name": "@capacitor/android",
-  "version": "9.1.0",
-  "description": "Capacitor: Cross-platform apps with JavaScript and the web",
-  "homepage": "https://capacitorjs.com",
-  "author": "Ionic Team <hi@ionic.io> (https://ionic.io)",
-  "license": "MIT",
+  "name": "yauzl",
+  "version": "2.10.0",
+  "description": "yet another unzip library for node",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/test.js",
+    "test-cov": "istanbul cover test/test.js",
+    "test-travis": "istanbul cover --report lcovonly test/test.js"
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ionic-team/capacitor.git"
+    "url": "https://github.com/thejoshwolfe/yauzl.git"
   },
+  "keywords": [
+    "unzip",
+    "zip",
+    "stream",
+    "archive",
+    "file"
+  ],
+  "author": "Josh Wolfe <thejoshwolfe@gmail.com>",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ionic-team/capacitor/issues"
+    "url": "https://github.com/thejoshwolfe/yauzl/issues"
+  },
+  "homepage": "https://github.com/thejoshwolfe/yauzl",
+  "dependencies": {
+    "fd-slicer": "~1.1.0",
+    "buffer-crc32": "~0.2.3"
+  },
+  "devDependencies": {
+    "bl": "~1.0.0",
+    "istanbul": "~0.3.4",
+    "pend": "~1.2.0"
   },
   "files": [
-    "capacitor/build.gradle",
-    "capacitor/lint-baseline.xml",
-    "capacitor/lint.xml",
-    "capacitor/proguard-rules.pro",
-    "capacitor/src/main/",
-    "capacitor-cordova/build.gradle",
-    "capacitor-cordova/proguard-rules.pro",
-    "capacitor-cordova/src/main/"
-  ],
-  "scripts": {
-    "verify": "./gradlew :capacitor-android:clean :capacitor-android:lint :capacitor-android:build :capacitor-android:test"
-  },
-  "peerDependencies": {
-    "@capacitor/core": "^9.1.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+    "index.js"
+  ]
 }
