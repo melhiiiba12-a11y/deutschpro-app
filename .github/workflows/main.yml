@@ -24,20 +24,21 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install dependencies and sync Capacitor
+      - name: Install dependencies and copy web assets
         run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
           if [ -f package.json ]; then
             npm install
           fi
-          if [ -d android ]; then
-            npx cap sync android || true
+          if [ -d android ] && [ -d www ]; then
+            npx cap copy android || true
           fi
 
       - name: Build Debug APK
         run: |
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
