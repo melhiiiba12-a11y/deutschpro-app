@@ -1,50 +1,33 @@
-name: Build Deutschpro Android APK
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
 
-on:
-  push:
-    branches: [ "main" ]
-  workflow_dispatch:
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.1'
+        classpath 'com.google.gms:google-services:4.4.0'
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+apply from: "variables.gradle"
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    configurations.all {
+        resolutionStrategy {
+            force 'org.bouncycastle:bcprov-jdk18on:1.78.1'
+        }
+    }
+}
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: "temurin"
-          java-version: "17"
-
-      - name: Install dependencies and copy web assets
-        run: |
-          export ANDROID_HOME=/usr/local/lib/android/sdk
-          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-          if [ -f package.json ]; then
-            npm install
-          fi
-          if [ -d android ] && [ -d www ]; then
-            npx cap copy android || true
-          fi
-
-      - name: Build Debug APK
-        run: |
-          export ANDROID_HOME=/usr/local/lib/android/sdk
-          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --offline || ./gradlew assembleDebug --no-daemon
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: deutschpro-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
