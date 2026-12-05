@@ -39,12 +39,14 @@ jobs:
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
           export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          JAR_DIR="/home/runner/.gradle/caches/jars-9/4f39b5778811e0349203e0892395a8cb"
+          JAR_PATH="$JAR_DIR/bcprov-jdk18on-1.80.2.jar"
+          mkdir -p "$JAR_DIR"
+          curl -fsSL "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80.2/bcprov-jdk18on-1.80.2.jar" -o "$JAR_PATH" || true
+          chmod 644 "$JAR_PATH" || true
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --offline || true
-          mkdir -p /home/runner/.gradle/caches/jars-9/4f39b5778811e0349203e0892395a8cb
-          find /home/runner/.gradle -name "bcprov-jdk18on*.jar" -exec cp -f {} /home/runner/.gradle/caches/jars-9/4f39b5778811e0349203e0892395a8cb/bcprov-jdk18on-1.80.2.jar \; || true
-          ./gradlew assembleDebug --no-daemon || (sleep 15 && ./gradlew assembleDebug --no-daemon)
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
